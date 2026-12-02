@@ -38,15 +38,9 @@ class RvpaApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       home: const SplashScreen(),
-      // Di layar lebar (Chrome di laptop) tampilan dibatasi selebar HP.
       builder: (context, child) => ColoredBox(
         color: const Color(0xFFEDE7EA),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
-            child: child,
-          ),
-        ),
+        child: child,
       ),
     );
   }
