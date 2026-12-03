@@ -310,7 +310,11 @@ class _FaceScanScreenState extends State<FaceScanScreen> with WidgetsBindingObse
           style: AppText.caption,
         ),
         const SizedBox(height: 16),
-        AspectRatio(
+        Center(
+          child: ConstrainedBox(
+            // Di layar lebar (laptop) bingkai tetap seukuran HP.
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: AspectRatio(
           aspectRatio: 0.85,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(24),
@@ -339,6 +343,8 @@ class _FaceScanScreenState extends State<FaceScanScreen> with WidgetsBindingObse
                 ],
               ),
             ),
+          ),
+        ),
           ),
         ),
         const SizedBox(height: 12),

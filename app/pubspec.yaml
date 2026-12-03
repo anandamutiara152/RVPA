@@ -17,10 +17,15 @@ dependencies:
   image_picker: ^1.1.2
   # Supabase: Auth, Database (PostgreSQL), Storage
   supabase_flutter: ^2.18.0
-  # Menjalankan model YOLO26-cls (.tflite / LiteRT) di HP dan di browser
+  # Menjalankan model YOLO26 detector (.tflite / LiteRT) di HP dan di browser
   flutter_litert: ^4.1.1
   # Membaca & mengubah ukuran foto sebelum masuk ke model
   image: ^4.5.4
+  # Notifikasi alarm Reminder (dijadwalkan di HP, tampil di browser)
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.0
+  # Bunyi beep alarm di browser (Web Audio)
+  web: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -31,5 +36,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    # Hasil notebook Colab: rvpa_acne_cls.tflite + rvpa_acne_cls.json
+    # Hasil notebook Colab: rvpa_acne_det.tflite + rvpa_acne_det.json
     - assets/models/

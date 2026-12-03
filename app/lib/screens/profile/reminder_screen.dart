@@ -53,7 +53,7 @@ class ReminderScreen extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               const Text(
-                'Pengaturan alarm tersimpan di akunmu. Notifikasi di HP aktif setelah fitur notifikasi lokal dipasang.',
+                'Di HP, alarm berbunyi sebagai notifikasi walaupun aplikasi ditutup. Di browser, alarm muncul selama tab RVPA terbuka.',
                 textAlign: TextAlign.center,
                 style: AppText.tiny,
               ),

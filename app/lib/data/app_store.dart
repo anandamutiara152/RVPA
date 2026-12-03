@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 
+import '../services/reminder_notifications.dart';
 import '../utils/date_utils.dart';
 import 'models.dart';
 import 'repository.dart';
@@ -54,6 +56,7 @@ class AppStore extends ChangeNotifier {
     products = [];
     reminders = [];
     scans = [];
+    unawaited(ReminderNotifications.instance.clear());
     diaryCount = 0;
     _logs.clear();
     _progress.clear();
@@ -78,6 +81,7 @@ class AppStore extends ChangeNotifier {
     reminders = results[2] as List<Reminder>;
     scans = results[3] as List<ScanResult>;
     diaryCount = results[4] as int;
+    unawaited(ReminderNotifications.instance.sync(reminders));
     await loadDay(today);
     await loadMonth(today, force: true);
     notifyListeners();
@@ -260,6 +264,7 @@ class AppStore extends ChangeNotifier {
   Future<void> saveReminder(Reminder reminder) async {
     await repo.saveReminder(reminder);
     reminders = await repo.fetchReminders();
+    unawaited(ReminderNotifications.instance.sync(reminders));
     notifyListeners();
   }
 
@@ -269,6 +274,7 @@ class AppStore extends ChangeNotifier {
   Future<void> deleteReminder(String id) async {
     await repo.deleteReminder(id);
     reminders = await repo.fetchReminders();
+    unawaited(ReminderNotifications.instance.sync(reminders));
     notifyListeners();
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/app_store.dart';
 import '../../data/models.dart';
+import '../../services/reminder_notifications.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/date_utils.dart';
 import '../../widgets/calendar.dart';
@@ -84,6 +85,9 @@ class _AlarmFormScreenState extends State<AlarmFormScreen> {
       isActive: _active,
     );
     setState(() => _saving = true);
+    // Izin notifikasi diminta saat pengguna menekan Simpan (wajib di browser & Android 13+).
+    if (reminder.isActive) await ReminderNotifications.instance.requestPermission();
+    if (!mounted) return;
     final ok = await runGuarded(context, () => store.saveReminder(reminder));
     if (!mounted) return;
     if (ok) {

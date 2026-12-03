@@ -7,6 +7,7 @@ import 'data/local_repository.dart';
 import 'data/repository.dart';
 import 'data/supabase_repository.dart';
 import 'screens/auth/splash_screen.dart';
+import 'services/reminder_notifications.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -35,6 +36,8 @@ class RvpaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'RVPA',
+      // Dipakai untuk menampilkan alarm di dalam aplikasi (web).
+      scaffoldMessengerKey: ReminderNotifications.instance.messengerKey,
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       home: const SplashScreen(),

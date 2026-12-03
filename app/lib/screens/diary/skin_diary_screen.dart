@@ -118,6 +118,7 @@ class _SkinDiaryScreenState extends State<SkinDiaryScreen> {
       ),
       floatingActionButton: _selected == null
           ? FloatingActionButton(
+              heroTag: 'fab-diary',
               onPressed: () => _select(today),
               backgroundColor: AppColors.pink,
               foregroundColor: Colors.white,

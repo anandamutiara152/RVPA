@@ -72,6 +72,8 @@ class _CollectionScreenState extends State<CollectionScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
+        // Tag unik: tab Koleksi dan Skin Diary hidup bersamaan di IndexedStack.
+        heroTag: 'fab-collection',
         onPressed: () => Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => const ProductFormScreen()),
